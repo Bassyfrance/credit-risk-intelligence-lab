@@ -2,6 +2,8 @@
 
 [![Research dashboard checks](https://github.com/Bassyfrance/credit-risk-intelligence-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/Bassyfrance/credit-risk-intelligence-lab/actions/workflows/tests.yml)
 
+**Live research dashboard:** [Credit Risk Intelligence Lab](https://credit-risk-intelligence-lab.streamlit.app/)
+
 **Calibrated, explainable and fairness-audited credit card default prediction, evaluated under pre-specified rules.**
 
 Basil Nwozaku · Independent portfolio project
