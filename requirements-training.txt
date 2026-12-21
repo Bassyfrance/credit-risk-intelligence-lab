@@ -1,0 +1,11 @@
+numpy
+pandas
+scipy
+scikit-learn
+xgboost
+joblib
+matplotlib
+xlrd==2.0.2
+pyarrow
+duckdb
+requests

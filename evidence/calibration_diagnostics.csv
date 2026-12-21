@@ -1,0 +1,3 @@
+model,calibration_intercept,calibration_slope,calibration_in_the_large,diagnostic_only
+B2C_scorecard_F1,-0.0028960437772219904,0.9458849806029281,0.057923496440564416,True
+B4_xgboost_F1,-0.03388450528341327,0.9094861189159896,0.06334429288031371,True

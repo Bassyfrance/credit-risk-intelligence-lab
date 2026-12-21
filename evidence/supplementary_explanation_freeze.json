@@ -1,0 +1,25 @@
+{
+  "status": "SUPPLEMENTARY_POST_HOC_EXPLANATION_ANALYSIS",
+  "source_original_explanation_sha256": "3ae71449d69cdf4c180131fc7362aa8788eaf0bac3a8d3547d32eb61a33cb966",
+  "source_sha256": "c613b57eb1fff9760b82ad0218de25ac5b25d4f62450625fc4351031d87bdc0a",
+  "partition": "decision_validation",
+  "jointly_declined": 1011,
+  "original_agreement_reproduced": true,
+  "maximum_adverse_per_family": true,
+  "positive_shap_only": true,
+  "chance_benchmark": "Descriptive random pairing; preserves observed ranked sets; not an inferential confidence interval or significance test.",
+  "permutation_draws": 5000,
+  "permutation_seed": 42,
+  "research_only": true,
+  "operational_lending_endorsed": false,
+  "final_disposition": "C",
+  "holdout_rerun": false,
+  "model_retrained": false,
+  "threshold_changed": false,
+  "row_level_export": false,
+  "output_sha256": {
+    "supplementary_explanation_agreement.csv": "0249bb8f1b3639d926c581945a8aa5019abd7c1737507565755c1ffa530055f2",
+    "supplementary_explanation_families.csv": "1f4f1d99c12605af447f2b87135f47d4d29a03cf53c36aec2f1c9a6d78f74211",
+    "supplementary_explanation_families.png": "230f0970186b3335b93460615d870dab63f066dd79a561686cc8ab134db78ebe"
+  }
+}

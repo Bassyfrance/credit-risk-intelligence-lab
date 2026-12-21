@@ -1,0 +1,228 @@
+{
+  "protocol_id": "CR5-v1.0",
+  "frozen_date": "2026-12-21",
+  "status": "FROZEN_BEFORE_CR5_ANALYSIS",
+  "purpose": "Historical portfolio research only; not a UK/EU lending decision system, legal compliance test or deployment approval.",
+  "context": "UCI Taiwan credit card clients, 2005; results describe this historical dataset, not contemporary lending populations.",
+  "prerequisites": {
+    "cr4_freeze_sha256": "16d2971262d081597525123e3ac325942224fa8b04abe9f8938dd48fa1fa0c8a",
+    "calibration_freeze_sha256": "b038cb65f0c0f113990a4db351f4bfc3b729dc0f8805435888d5268cb825b2d4",
+    "cr4_1_reporting_manifest_required": true,
+    "reference_model": "B2C_scorecard_F1",
+    "challenger": "B4_xgboost_F1",
+    "challenger_cr4_cost_rule": "FAILED; cannot be promoted in CR5"
+  },
+  "execution": {
+    "CR5a": "Demographic fairness and proxy audit; own evidence freeze; no champion confirmation until CR5b complete and integrity verified.",
+    "CR5b": "Explainability, reason-code wording audit, and final research-model disposition; own evidence freeze.",
+    "evaluation_partition": "decision_validation",
+    "evaluation_records": 2985,
+    "evaluation_defaults": 654,
+    "primary_cost_ratio": 5,
+    "pd_threshold": 0.16666666666666666,
+    "decline_decision": "PD >= frozen threshold",
+    "credit_model_retraining": false,
+    "calibrator_refitting": false,
+    "threshold_retuning": false,
+    "group_specific_thresholds": false,
+    "reweighting": false,
+    "mitigation": false,
+    "holdout_access": false,
+    "public_row_level_export": false,
+    "auxiliary_proxy_models_permitted": true
+  },
+  "groups": {
+    "sex": {
+      "source": "SEX",
+      "levels": {
+        "1": "Male",
+        "2": "Female"
+      },
+      "reference": "Female",
+      "contrasts": [
+        "Male"
+      ]
+    },
+    "age": {
+      "source": "AGE",
+      "bands": [
+        "Under 30",
+        "30–39",
+        "40–49",
+        "50+"
+      ],
+      "boundaries": "AGE < 30; 30 <= AGE < 40; 40 <= AGE < 50; AGE >= 50",
+      "reference": "30–39",
+      "contrasts": [
+        "Under 30",
+        "40–49",
+        "50+"
+      ]
+    },
+    "intersection": {
+      "levels": "Sex × age band (8 groups)",
+      "status": "Exploratory descriptive; no primary decision-rule flags"
+    },
+    "eligibility": {
+      "minimum_defaults": 30,
+      "minimum_nondefaults": 30,
+      "primary_insufficient": "Inconclusive; cannot be treated as absence of disparity or as a shared flag. Outcome C if any primary contrast cannot be evaluated in either model.",
+      "small_cells": "Report sample sizes and uncertainty; undefined rates are NA, never zero. Intersections that fail 30/30 remain descriptive; suppress publicly displayed cells where denominator < 10.",
+      "power_note": "With roughly 60–70 defaults in a group such as 50+, an individual TPR interval can have a half-width near 11–13 percentage points at intermediate rates. A five-point difference may be undetectable; absence of a flag is not evidence of equivalence."
+    }
+  },
+  "metrics": {
+    "positive_outcome": "Observed next-month default",
+    "positive_prediction": "Hypothetical decline",
+    "primary_error_metric": "FPR = declined nondefaults / all nondefaults (wrong declines)",
+    "secondary_error_metric": "TPR = declined defaults / all defaults (default detection)",
+    "per_group": [
+      "records",
+      "defaults",
+      "nondefaults",
+      "observed_default_rate",
+      "approval_rate",
+      "adverse_impact_ratio",
+      "default_rate_among_approved",
+      "TPR",
+      "FPR",
+      "mean_PD",
+      "calibration_gap_mean_PD_minus_observed_rate",
+      "Brier_score",
+      "ROC_AUC"
+    ],
+    "adverse_impact_ratio": "Group approval rate divided by maximum approval rate among groups in the same dimension and model; undefined if denominator zero. 0.80 is a descriptive reference only, not a legal test.",
+    "contrast_direction": "group minus fixed reference group",
+    "equalised_odds_gap": "max(abs(TPR_group - TPR_reference), abs(FPR_group - FPR_reference))",
+    "equal_opportunity_gap": "TPR_group minus TPR_reference",
+    "calibration_priority": "Within-group calibration is the primary PD quality requirement; report prevalence beside all disparities, calibration gaps and Brier scores. Error-rate parity and calibration/balance criteria can conflict under unequal base rates for imperfect predictors; no requirement that every fairness criterion be simultaneously satisfied.",
+    "calibration_warning": "Absolute mean-PD minus observed-rate gap > 0.05 and its pointwise two-sided 95% cluster-bootstrap CI excludes zero. Descriptive calibration screen; no claim of full calibration from mean agreement. A scorecard calibration warning precludes unqualified confirmation; at least outcome B unless C applies."
+  },
+  "uncertainty": {
+    "method": "Paired financial-profile-cluster nonparametric bootstrap with replacement over the complete decision-validation population, same sampled groups for both models and every demographic contrast",
+    "seed": 2027,
+    "repetitions": 2000,
+    "interval": "Two-sided 95% percentile intervals, computed for direct signed contrasts, not judged by overlapping individual CIs",
+    "metrics": "All numeric group rates, gaps, adverse-impact ratios (recompute max denominator each draw), within-group calibration gaps, Brier, AUC where defined, and paired model-gap differences",
+    "undefined_draws": "Exclude draws with undefined denominators or AUC; report valid repetitions. Suppress CI and mark inconclusive if fewer than 1900 valid replicates.",
+    "primary_family": "4 fixed contrasts (1 sex and 3 age) x 2 error rates x 2 models = 16 pointwise screens.",
+    "multiplicity": "Pointwise 95% intervals are not multiplicity-controlled. Every flag requires replication; no confirmatory significance claim, and absence of flag is not equivalence. No unplanned all-pairs tests. Comparative contrasts and calibration warnings are supplemental descriptive screens."
+  },
+  "decision_rule": {
+    "absolute_flag": "For each eligible model, fixed reference contrast, and FPR or TPR: abs(signed gap) > 0.05 AND pointwise paired-cluster-bootstrap 95% CI excludes zero. Screens apply regardless of the other model.",
+    "comparative_screen": "Scorecard absolute contrast magnitude minus XGBoost absolute contrast magnitude > 0.05 AND its paired bootstrap 95% CI lower bound > 0; supplemental; a material comparative disadvantage triggers outcome C even if both have an absolute flag.",
+    "shared_flag": "Same dimension, group contrast, error metric, and direction of signed disparity; both models must meet absolute flag rule; opposite direction or inconclusive challenger result is not shared.",
+    "outcome_priority": [
+      "C",
+      "B",
+      "A"
+    ],
+    "C": "If any primary contrast is inconclusive, scorecard has an unshared absolute flag, or scorecard comparative disadvantage screen triggers: scorecard not confirmed for hypothetical decision use; neither model presented as fit for deployment; future pre-registered study required. XGBoost cannot be promoted.",
+    "B": "Otherwise, if all scorecard absolute flags are shared, or scorecard has within-group calibration warning: scorecard confirmed as research reference with documented fairness limitation; not deployment-ready.",
+    "A": "Otherwise, scorecard confirmed as research reference with no flags under this screen; not deployment-ready, no proof of fairness.",
+    "limitations": "If scorecard has no absolute flags but challenger has flags, outcome A unless other outcome C/B conditions apply. CR5 can confirm or block scorecard, never promote challenger. All outcomes remain historical research only."
+  },
+  "proxy_audit": {
+    "feature_set": "F1_v2 30 approved engineered financial predictors only; ID, outcome and all demographics excluded as inputs",
+    "targets": [
+      "recorded sex (Male positive)",
+      "four age bands"
+    ],
+    "auxiliary_population": "train only, five-fold StratifiedGroupKFold stratified by auxiliary target, financial profile group, shuffle=True, random_state=42; no fitting on decision validation or holdout",
+    "auxiliary_logistic": {
+      "estimator": "LogisticRegression",
+      "params": {
+        "C": 1.0,
+        "max_iter": 1000,
+        "solver": "lbfgs",
+        "class_weight": null
+      },
+      "preprocessing": "Fold-local median imputation with missing indicators for numeric features and numeric standardisation; latest_repayment_status one-hot with unknown ignore."
+    },
+    "auxiliary_boosting": {
+      "estimator": "HistGradientBoostingClassifier",
+      "params": {
+        "max_iter": 100,
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.0,
+        "early_stopping": false,
+        "random_state": 42
+      },
+      "preprocessing": "Fold-local median imputation with missing indicators for numeric features; latest_repayment_status one-hot with unknown ignore; dense output."
+    },
+    "no_tuning": true,
+    "metrics": [
+      "OOF ROC-AUC sex",
+      "OOF macro one-vs-rest ROC-AUC age",
+      "OOF balanced accuracy",
+      "OOF confusion matrices",
+      "DummyClassifier(strategy=prior) fold-local comparator"
+    ],
+    "score_level_audit": "Use each frozen PD on decision_validation only; raw ROC-AUC for Male vs Female, and each age band vs rest. Also report direction-invariant separation AUC = max(AUC, 1-AUC), with raw AUC preserved; macro average of age-band separation AUCs descriptive. Bootstrap paired financial profile clusters for score AUC CIs.",
+    "interpretation_bands": "For orientation-aware auxiliary discrimination AUC and direction-invariant score separation AUC: <0.60 weak, 0.60–0.70 inclusive moderate, >0.70 strong; heuristic only, not fairness/compliance cutoffs.",
+    "interpretation": "Demographic inferability is potential proxy signal, not proof of discrimination or causation. A low score AUC does not rule out nonlinear or conditional demographic information."
+  },
+  "explainability": {
+    "scorecard": "For declined observations only, compute exact points lost = max frozen bin points for characteristic minus actual exact bin points. Ignore zero losses; rank descending exact loss, ties alphabetically by frozen feature identifier (no rounded comparison). Return up to 3 characteristics; no fabricated codes.",
+    "wording": "Audit reason text for every selected bin and characteristic; preserve category labels, avoid causal/regulatory adverse-action claims, ambiguous repayment-code labels, or monotonic claims for nonmonotonic characteristics (especially zero_payment_count). No dashboard publication until wording reviewed. Describe as model-derived reason codes for hypothetical decisions.",
+    "xgboost": "Native TreeSHAP pred_contribs; verify additivity to raw margin and sigmoid equivalence to identity PD (max absolute error <= 1e-5; otherwise stop). Group one-hot encoded status levels back to original feature before family aggregation.",
+    "families": {
+      "current_status": [
+        "latest_repayment_status"
+      ],
+      "delay_history": [
+        "prior_positive_delay_count",
+        "prior_max_positive_delay_code",
+        "prior_mean_positive_delay_code",
+        "prior_three_positive_delay_count",
+        "prior_status_minus2_count",
+        "prior_status_minus1_count",
+        "prior_status_zero_count",
+        "prior_longest_positive_delay_run"
+      ],
+      "payments": [
+        "total_payment_amount",
+        "mean_payment_amount",
+        "max_payment_amount",
+        "payment_amount_std",
+        "latest_payment_amount",
+        "payment_change_six_month",
+        "zero_payment_count",
+        "payment_to_positive_bill_ratio"
+      ],
+      "bills": [
+        "latest_bill_amount",
+        "mean_bill_amount",
+        "max_bill_amount",
+        "min_bill_amount",
+        "bill_amount_std",
+        "bill_change_six_month",
+        "latest_bill_limit_ratio",
+        "mean_bill_limit_ratio",
+        "max_bill_limit_ratio",
+        "negative_bill_count",
+        "zero_bill_count",
+        "no_positive_bill_flag"
+      ],
+      "limit": [
+        "credit_limit"
+      ]
+    },
+    "family_rule": "All 30 F1_v2 features assigned exactly once. Ratios assigned by numerator/primary characteristic: payment-to-positive-bill ratio in payments, bill-limit ratios in bills, no-positive-bill flag in bills.",
+    "agreement": "Among jointly declined clients only: scorecard family risk = sum exact points lost from favourable bins; XGBoost family risk = sum signed SHAP in raw log-odds, rank positive values only. Top-1 agreement, top-3 overlap count, Jaccard, no-overlap rate; ties alphabetically by family name; fewer than 3 positive families allowed; report undefined if both empty; also report number with no rankable reasons.",
+    "limitations": "Scorecard favourable-bin reference differs from SHAP model baseline. Agreement is descriptive, neither causal nor comparable in magnitude; no direction agreement between intrinsically nonnegative scorecard losses and signed SHAP claimed.",
+    "public_outputs": "Aggregate reason frequencies, aggregate family agreement, synthetic illustrative local examples only; no IDs or individual real-client records."
+  },
+  "references": [
+    {
+      "citation": "Chouldechova (2017), Fair Prediction with Disparate Impact",
+      "doi": "10.1089/big.2016.0047"
+    },
+    {
+      "citation": "Kleinberg, Mullainathan & Raghavan (2017; preprint 2016), Inherent Trade-Offs in the Fair Determination of Risk Scores",
+      "doi": "10.4230/LIPIcs.ITCS.2017.43"
+    }
+  ]
+}

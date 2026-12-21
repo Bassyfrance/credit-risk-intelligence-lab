@@ -1,0 +1,36 @@
+# Local runtime and credentials
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+# Never include datasets, individual records or model binaries
+data/
+raw/
+private/
+outputs/
+models/
+artifacts/
+*.parquet
+*.feather
+*.xls
+*.xlsx
+*.pkl
+*.pickle
+*.joblib
+*.ubj
+*.bin
+*.npy
+*.npz
+*.zip
+*.log
+
+# Generated research-workspace files
+reports/
+sql/
+*.ipynb

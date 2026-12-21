@@ -1,0 +1,98 @@
+{
+  "status": "SOURCE_INSPECTION_RELEASE",
+  "research_only": true,
+  "operational_lending_endorsed": false,
+  "validated_clean_room_reproduction": false,
+  "sources": {
+    "pipeline/stage2_2_scorecard_audit.py": {
+      "original_sha256": "9a8d87dc7733349ec93673ecc1c8aa3e3df53b4452f59937c3add3db010232de",
+      "release_sha256": "9a8d87dc7733349ec93673ecc1c8aa3e3df53b4452f59937c3add3db010232de",
+      "change": "byte-identical archived source"
+    },
+    "pipeline/stage2_3_points_scorecard.py": {
+      "original_sha256": "2f525b254d85473216a2ef34b52665c3c30307264d780338489517089b6c84d7",
+      "release_sha256": "2f525b254d85473216a2ef34b52665c3c30307264d780338489517089b6c84d7",
+      "change": "byte-identical archived source"
+    },
+    "pipeline/stage2_4_coarse_scorecard.py": {
+      "original_sha256": "03b41c73871239a9aa3ed2564a126f1dec96111f6c2d244206c2ae295bc1624e",
+      "release_sha256": "03b41c73871239a9aa3ed2564a126f1dec96111f6c2d244206c2ae295bc1624e",
+      "change": "byte-identical archived source"
+    },
+    "pipeline/stage2_development.py": {
+      "original_sha256": "974d645ba4900b5e286ea29d32b8cc2f81ba6058e7eb5c01508ee3a9f9dbde39",
+      "release_sha256": "974d645ba4900b5e286ea29d32b8cc2f81ba6058e7eb5c01508ee3a9f9dbde39",
+      "change": "byte-identical archived source"
+    },
+    "pipeline/stage3_final_calibration.py": {
+      "original_sha256": "5ada7eee58ba730c9befb6886e01c1a495547a6f34f475f64728cf73b675a0dc",
+      "release_sha256": "5ada7eee58ba730c9befb6886e01c1a495547a6f34f475f64728cf73b675a0dc",
+      "change": "byte-identical archived source"
+    },
+    "pipeline/stage4_decision_analysis.py": {
+      "original_sha256": "685444a9a6e7b4dbf0fe372b60d70b2d90a51bc34d0dcdba4d43f3de25e20824",
+      "release_sha256": "685444a9a6e7b4dbf0fe372b60d70b2d90a51bc34d0dcdba4d43f3de25e20824",
+      "change": "byte-identical archived source"
+    },
+    "pipeline/stage5a_fairness_proxy.py": {
+      "original_sha256": "eb5b2c05ff397edbff3364763925b1411c8c3fa412387edb7b417ac2724f98ac",
+      "release_sha256": "eb5b2c05ff397edbff3364763925b1411c8c3fa412387edb7b417ac2724f98ac",
+      "change": "byte-identical archived source"
+    },
+    "pipeline/stage5b_1_reason_reporting.py": {
+      "original_sha256": "97d5309578cc905e9f80e4fc2ebec72f14e12012c8b2bf7586d9204eb5a4f8f3",
+      "release_sha256": "97d5309578cc905e9f80e4fc2ebec72f14e12012c8b2bf7586d9204eb5a4f8f3",
+      "change": "byte-identical archived source"
+    },
+    "pipeline/stage5b_explainability.py": {
+      "original_sha256": "6b6cf005416a9408bc04bb93fac7ede27315ddf36941d02078c5354867029c34",
+      "release_sha256": "6b6cf005416a9408bc04bb93fac7ede27315ddf36941d02078c5354867029c34",
+      "change": "byte-identical archived source"
+    },
+    "pipeline/stage6_final_holdout.py": {
+      "original_sha256": "135027b70ceee23ad3edfe27488ce316ac7c272a595bd475a1e0c06df9353f27",
+      "release_sha256": "135027b70ceee23ad3edfe27488ce316ac7c272a595bd475a1e0c06df9353f27",
+      "change": "byte-identical archived source"
+    },
+    "pipeline/stage8_2_supplementary_explanations.py": {
+      "original_sha256": "c613b57eb1fff9760b82ad0218de25ac5b25d4f62450625fc4351031d87bdc0a",
+      "release_sha256": "c613b57eb1fff9760b82ad0218de25ac5b25d4f62450625fc4351031d87bdc0a",
+      "change": "byte-identical archived source"
+    },
+    "protocols/preregistered_fairness_policy.json": {
+      "original_sha256": "86f79c39b312f8d63a4bcf21fbe43310069ba920720d741c7e9d841585658aa5",
+      "release_sha256": "86f79c39b312f8d63a4bcf21fbe43310069ba920720d741c7e9d841585658aa5",
+      "change": "byte-identical archived source"
+    },
+    "pipeline/stage0_1_data_audit.py": {
+      "original_sha256": "369ebd0d9c8262a290e23828eee440b9cc0facd229dc870e16cf8a8ae60a51d4",
+      "release_sha256": "98f534523bf1ee5d68113b8e15d4ef16d24b8485cfbc8a3a17a01e4852197bd2",
+      "original_notebook_cell": 2,
+      "change": "Portable copy: explicit project root, notebook setup removed, presentation wording and aggregate display adapted; analytical implementation not intentionally changed."
+    },
+    "pipeline/stage0_2_feature_policy.py": {
+      "original_sha256": "a84e7e991f15a6f81710d7ec54e75dc9c4a6b3cfb6c6eea1e57cea087d273c4d",
+      "release_sha256": "f445da11f51b58f1d616f6bfbebdad89a2bb4e46bb83c9d96bca32d80f1fcd6d",
+      "original_notebook_cell": 3,
+      "change": "Portable copy: explicit project root, notebook setup removed, presentation wording and aggregate display adapted; analytical implementation not intentionally changed."
+    },
+    "pipeline/stage0_3_frozen_partitions.py": {
+      "original_sha256": "16fef082181c3e55129e986293a67076e1d84baf24aa92d81df26aa7c0b7888c",
+      "release_sha256": "7a5a1eab0a3c0d6b00e4efd6b33b1a22ffa4626aaaa12c51d7675599034f2f6e",
+      "original_notebook_cell": 4,
+      "change": "Portable copy: explicit project root, notebook setup removed, presentation wording and aggregate display adapted; analytical implementation not intentionally changed."
+    },
+    "pipeline/stage1_1_sql_features.py": {
+      "original_sha256": "ffcd77caa97dc1a3d246f7ef21d9e944a837aae5ad49040a8dd754d8ae698144",
+      "release_sha256": "219f5bcbe15b88270523b03d59b32f990c8fe3e20fec3995750af3735dd284a7",
+      "original_notebook_cell": 5,
+      "change": "Portable copy: explicit project root, notebook setup removed, presentation wording and aggregate display adapted; analytical implementation not intentionally changed."
+    },
+    "pipeline/stage1_2_corrected_features.py": {
+      "original_sha256": "111be689d9c367faef838917c9429fea641b34e9a1eb86b1ac00970473f729a9",
+      "release_sha256": "636b4857b7b2cae7c0fbd4be32aee1187f5d972d9fa253b57d4d6f427f696e9e",
+      "original_notebook_cell": 6,
+      "change": "Portable copy: explicit project root, notebook setup removed, presentation wording and aggregate display adapted; analytical implementation not intentionally changed."
+    }
+  }
+}

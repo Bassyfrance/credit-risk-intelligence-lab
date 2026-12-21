@@ -1,0 +1,21 @@
+{
+  "reference_score": 600,
+  "reference_good_bad_odds": 20,
+  "pdo": 20,
+  "base_points": 549.7605545659238,
+  "feature_order": [
+    "latest_repayment_status",
+    "prior_positive_delay_count",
+    "zero_payment_count",
+    "mean_payment_amount",
+    "credit_limit",
+    "payment_to_positive_bill_ratio",
+    "mean_bill_limit_ratio",
+    "bill_change_six_month",
+    "latest_bill_limit_ratio",
+    "zero_bill_count",
+    "max_bill_amount"
+  ],
+  "model_sha256": "14db24420bf2252760dbe5151d01bb33adce993abe6a9523e2a57538bb01a271",
+  "purpose": "Illustrative frozen-bin scorecard only; not an account-level assessment."
+}

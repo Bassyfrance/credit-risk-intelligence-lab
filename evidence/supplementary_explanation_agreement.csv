@@ -1,0 +1,2 @@
+jointly_declined,top1_agreement_valid_n,top1_agreement_rate,mean_top3_overlap,jaccard_valid_n,mean_top3_jaccard,no_overlap_count,no_overlap_rate,no_scorecard_reason,no_xgboost_reason,both_empty,permutation_draws,permutation_seed,chance_overlap_mean,chance_overlap_expected_from_marginals,chance_overlap_2_5,chance_overlap_97_5,observed_minus_chance_overlap
+1011,1011,0.5835806132542037,2.2571711177052425,1011,0.6377019452687108,0,0.0,0,0,0,5000,42,1.8276263105835808,1.8277297893302262,1.7972304648862512,1.8585558852621167,0.42944132837501625

@@ -1,0 +1,2 @@
+jointly_declined,top1_agreement_valid_n,top1_agreement_rate,mean_top3_overlap,jaccard_valid_n,mean_top3_jaccard,no_overlap_count,no_overlap_rate,no_scorecard_reason,no_xgboost_reason,both_empty
+1011,1011,0.503461918892186,2.025717111770524,1011,0.5902571711177053,0,0.0,0,0,0
