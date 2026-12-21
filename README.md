@@ -1,5 +1,7 @@
 # Credit Risk Intelligence Lab
 
+[![Research dashboard checks](https://github.com/Bassyfrance/credit-risk-intelligence-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/Bassyfrance/credit-risk-intelligence-lab/actions/workflows/tests.yml)
+
 **Calibrated, explainable and fairness-audited credit card default prediction, evaluated under pre-specified rules.**
 
 Basil Nwozaku · Independent portfolio project
@@ -65,23 +67,41 @@ The highest XGBoost reliability bin contains one record. Bins with fewer than 30
 ## Package structure
 
 ```text
-README.md
-docs/                    Technical reports
-evidence/                Selected aggregate tables and scorecard specifications
-figures/                 Evaluation figures
-verify_release.py        SHA-256 verification of listed package files
-PROJECT_MANIFEST.json    Public file inventory and source-freeze fingerprint
+credit-risk-intelligence-lab/
+|-- .github/workflows/          # Automated CI
+|-- .streamlit/                # Dashboard configuration
+|-- docs/                      # Technical reports
+|-- evidence/                  # Aggregate research evidence
+|-- figures/                   # Evaluation figures
+|-- pipeline/                  # Reviewed modelling source
+|-- protocols/                 # Evaluation policy
+|-- .gitignore
+|-- streamlit_app.py           # Dashboard entry point
+|-- dashboard_core.py          # Core calculations
+|-- reporting_ui.py            # Reporting logic
+|-- test_dashboard.py          # Core tests
+|-- test_reporting_ui.py       # Interface tests
+|-- verify_release.py          # Package integrity verification
+|-- requirements.txt           # Pinned dashboard dependencies
+|-- requirements-training.txt  # Training dependency inventory
+|-- PROJECT_MANIFEST.json
+|-- PIPELINE_SOURCE_MANIFEST.json
+|-- PIPELINE_README.md
+|-- DASHBOARD_GUIDE.md
+|-- RELEASE_NOTES.md
+|-- README.md
+|-- LICENSE
 ```
 
 ## Verify the documentation package
 
-Run from this package directory using Python 3:
+Run from the repository directory using Python 3:
 
 ```bash
 python verify_release.py
 ```
 
-The curated documentation package contains aggregate results, not individual account records or executable classifiers. Training source is included for inspection; full clean-room modelling reproduction has not been verified and requires the original dataset and environment. This package verifies evidence integrity; it does not rerun the holdout. The research dashboard runs locally; a validated clean-room training reproduction is not provided.
+The repository contains aggregate evidence, evaluation figures, an interactive research dashboard and reviewed modelling source. It contains no individual account records or model binaries. `verify_release.py` checks package integrity; it does not retrain the models or rerun the independent holdout. Full end-to-end modelling reproduction in a fresh environment has not been validated.
 
 ## Data attribution
 
@@ -101,7 +121,11 @@ The supplementary post-hoc decision-validation comparison uses the largest adver
 
 Among 1,011 jointly hypothetically declined decision-validation accounts, top-family agreement was 58.36%, mean top-three overlap was 2.26 versus an empirical random-pairing expectation of 1.83, and mean Jaccard similarity was 0.638. The supplementary comparison uses the largest adverse contribution within each family and positive SHAP contributions; the original family-sum comparison remains archived. The benchmark is descriptive, not a formal significance test.
 
-[Related Fraud Intelligence Lab](https://fraud-intelligence-lab.streamlit.app/).
+## Related project
+
+[Fraud Intelligence Lab](https://github.com/Bassyfrance/fraud-intelligence-lab) · [live app](https://fraud-intelligence-lab.streamlit.app/)
+
+A complementary financial transaction fraud detection portfolio project.
 
 
 ## Modelling source
